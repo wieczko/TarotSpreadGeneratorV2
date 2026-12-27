@@ -14,7 +14,7 @@ Następnie otwórz `http://localhost:8000/web/`. Aplikacja działa lokalnie i ni
 
 ## Wersja online
 
-Po opublikowaniu projektu strona będzie dostępna bezpłatnie przez GitHub Pages. Pliki strony i obrazki są przygotowywane automatycznie po każdej zmianie w gałęzi `main`.
+[Otwórz aplikację online](https://wieczko.github.io/TarotSpreadGeneratorV2/). Strona jest hostowana bezpłatnie przez GitHub Pages. Pliki strony i obrazki są przygotowywane automatycznie po każdej zmianie w gałęzi `main`.
 
 Własną domenę można później podłączyć w ustawieniach GitHub Pages repozytorium.
 
