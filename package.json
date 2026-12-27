@@ -1,0 +1,51 @@
+{
+  "name": "tarot-spread-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikacja internetowa do losowania rozkladow tarota.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "prepare:mobile": "node scripts/prepare-mobile.js",
+    "build:desktop": "npm run prepare:mobile && electron-builder --mac --win --linux",
+    "build:mac": "npm run prepare:mobile && electron-builder --mac",
+    "build:win": "npm run prepare:mobile && electron-builder --win",
+    "build:linux": "npm run prepare:mobile && electron-builder --linux",
+    "build:android": "npm run prepare:mobile && npx cap sync android && cd android && ./gradlew assembleDebug",
+    "build:ios": "npm run prepare:mobile && npx cap sync ios",
+    "mobile:init": "npm run prepare:mobile && npx cap add android && npx cap add ios"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.4",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.4",
+    "@capacitor/core": "^7.4.4",
+    "@capacitor/ios": "^7.4.4"
+  },
+  "build": {
+    "appId": "pl.damianwieczorkowski.tarot",
+    "productName": "Rozklady Tarota",
+    "directories": {
+      "output": "dist/desktop"
+    },
+    "files": [
+      "electron/**/*",
+      "web/**/*",
+      "cards/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.lifestyle",
+      "target": ["dmg", "zip"]
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Utility"
+    }
+  }
+}

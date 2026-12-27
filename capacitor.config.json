@@ -1,0 +1,6 @@
+{
+  "appId": "pl.damianwieczorkowski.tarot",
+  "appName": "Rozklady Tarota",
+  "webDir": "mobile/www",
+  "bundledWebRuntime": false
+}

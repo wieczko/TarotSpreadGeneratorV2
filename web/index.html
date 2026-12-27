@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a24">
+  <title>Rozkłady tarota</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header>
+        <h1>Rozkłady tarota</h1>
+        <p class="subtitle">Wybierz liczbę kart, wylosuj rozkład, zapisz go lub wyeksportuj do PDF.</p>
+      </header>
+
+      <section>
+        <h2 class="field-label">Liczba kart</h2>
+        <div class="numbers" id="numbers" aria-label="Liczba kart w rozkładzie"></div>
+      </section>
+
+      <section>
+        <label class="field-label" for="spread-name">Nazwa rozkładu</label>
+        <input id="spread-name" type="text" maxlength="60" placeholder="np. Pytanie o pracę">
+      </section>
+
+      <label class="reverse-option">
+        <input id="allow-reversed" type="checkbox" checked>
+        <span>Dopuść karty odwrócone</span>
+      </label>
+
+      <div class="actions">
+        <button class="button button-primary" id="draw-button" type="button">Losuj rozkład</button>
+        <div class="button-row">
+          <button class="button" id="save-button" type="button">Zapisz</button>
+          <button class="button" id="print-button" type="button">Eksport do PDF</button>
+        </div>
+      </div>
+
+      <section class="saved-section">
+        <h2 class="field-label">Zapisane rozkłady</h2>
+        <div class="saved-list" id="saved-list"></div>
+      </section>
+    </aside>
+
+    <main>
+      <div class="spread-header">
+        <div>
+          <h2 id="spread-title">Rozkład</h2>
+          <p id="spread-meta"></p>
+        </div>
+        <button class="button reveal-button" id="reveal-button" type="button">Odkryj wszystkie karty</button>
+      </div>
+      <section class="board" id="board" aria-label="Wylosowany rozkład"></section>
+      <section class="details" id="details" aria-label="Znaczenia kart"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="tarot-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
