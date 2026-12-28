@@ -244,7 +244,7 @@
   function render() {
     if (!currentSpread) return;
 
-    // Najpierw ustawiamy tytuł, datę i szerokość kart dla wybranego układu.
+    // Najpierw ustawiamy tytuł i datę rozkładu.
     elements.title.textContent = currentSpread.name || (currentSpread.count === 10 ? "Krzyż celtycki" : "Rozkład");
     elements.meta.textContent =
       `${currentSpread.count} ${currentSpread.count === 1 ? "karta" : currentSpread.count < 5 ? "karty" : "kart"}` +
