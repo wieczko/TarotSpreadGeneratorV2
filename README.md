@@ -1,6 +1,6 @@
 # Rozkłady tarota
 
-Lokalna aplikacja webowa do losowania i zapisywania rozkładów tarota. Interfejs jest zgodny z projektem z pliku „Rozkłady tarota – GUI.pdf”; zawiera rozkłady od 1 do 9 kart, karty odwrócone, pełne polskie znaczenia, zapis w przeglądarce i drukowanie do PDF.
+Lokalna aplikacja webowa do losowania i zapisywania rozkładów tarota. Zawiera rozkłady od 1 do 9 kart oraz Krzyż celtycki z 10 kart, karty odwrócone, polskie znaczenia, zapis w przeglądarce i drukowanie do PDF.
 
 ## Uruchomienie
 

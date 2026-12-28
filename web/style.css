@@ -131,6 +131,15 @@ button {
   background: var(--gold);
 }
 
+.celtic-button {
+  margin-top: 8px;
+}
+
+.celtic-button[aria-pressed="true"] {
+  color: var(--card-ink);
+  background: var(--gold);
+}
+
 input[type="text"] {
   width: 100%;
   padding: 10px 12px;
@@ -292,6 +301,41 @@ main {
   gap: 14px;
   width: 100%;
 }
+
+.celtic-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 12px 6px;
+}
+
+.celtic-board .card-slot {
+  position: relative;
+  width: 100%;
+}
+
+.celtic-board .position-label {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  z-index: 3;
+  font-size: clamp(14px, 3cqw, 22px);
+  text-shadow: 0 1px 4px #080a24;
+}
+
+.celtic-position-1 { grid-column: 2; grid-row: 2; z-index: 1; }
+.celtic-position-2 { grid-column: 2; grid-row: 2; z-index: 2; }
+.celtic-position-2 .position-label { top: auto; right: 2px; bottom: 0; left: auto; }
+.celtic-position-2 .card-button { width: 62%; transform: rotate(90deg); }
+.celtic-position-3 { grid-column: 2; grid-row: 3; }
+.celtic-position-4 { grid-column: 1; grid-row: 2; }
+.celtic-position-5 { grid-column: 2; grid-row: 1; }
+.celtic-position-6 { grid-column: 3; grid-row: 2; }
+.celtic-position-7 { grid-column: 4; grid-row: 4; }
+.celtic-position-8 { grid-column: 4; grid-row: 3; }
+.celtic-position-9 { grid-column: 4; grid-row: 2; }
+.celtic-position-10 { grid-column: 4; grid-row: 1; }
 
 .card-slot {
   display: flex;

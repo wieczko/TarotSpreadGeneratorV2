@@ -29,13 +29,26 @@
     6: ["Przeszłość", "Teraźniejszość", "Przyszłość", "Wyzwanie", "Otoczenie", "Wynik"],
     7: ["Przeszłość", "Teraźniejszość", "Przyszłość", "Wyzwanie", "Otoczenie", "Nadzieje i obawy", "Wynik"],
     8: ["Ja", "Druga strona", "Podłoże", "Przeszłość", "Teraźniejszość", "Przeszkoda", "Rada", "Wynik"],
-    9: ["Przeszłość", "Teraźniejszość", "Przyszłość", "Umysł", "Serce", "Ciało", "Wyzwanie", "Rada", "Wynik"]
+    9: ["Przeszłość", "Teraźniejszość", "Przyszłość", "Umysł", "Serce", "Ciało", "Wyzwanie", "Rada", "Wynik"],
+    10: [
+      "Sytuacja i serce sprawy",
+      "Wyzwanie lub przeszkoda",
+      "Podstawa sytuacji",
+      "Przeszłość",
+      "Świadome myśli i cel",
+      "Najbliższa przyszłość",
+      "Ty i Twoje podejście",
+      "Otoczenie i inni ludzie",
+      "Nadzieje i obawy",
+      "Możliwy wynik"
+    ]
   };
 
   // Pobieramy z HTML miejsca, które będziemy później uzupełniać.
   // Dzięki temu nie musimy za każdym razem szukać ich po całej stronie.
   const elements = {
     numbers: document.getElementById("numbers"),
+    celticButton: document.getElementById("celtic-button"),
     name: document.getElementById("spread-name"),
     allowReversed: document.getElementById("allow-reversed"),
     savedList: document.getElementById("saved-list"),
@@ -99,7 +112,7 @@
         !parsed ||
         !Number.isInteger(parsed.count) ||
         parsed.count < 1 ||
-        parsed.count > 9 ||
+        parsed.count > 10 ||
         !Array.isArray(parsed.cards) ||
         parsed.cards.length !== parsed.count
       ) {
@@ -130,14 +143,19 @@
     for (const button of elements.numbers.children) {
       button.setAttribute("aria-pressed", String(Number(button.textContent) === count));
     }
+    elements.celticButton.setAttribute("aria-pressed", String(count === 10));
   }
 
   function makeCardElement(cardState, index) {
     const card = window.TAROT_CARDS[cardState.id];
     if (!card) throw new Error(`Brak danych karty: ${cardState.id}`);
+    const positionName = POSITION_LABELS[currentSpread.count][index];
 
     const slot = document.createElement("article");
-    slot.className = "card-slot";
+    slot.className = currentSpread.count === 10
+      ? `card-slot celtic-position-${index + 1}`
+      : "card-slot";
+    slot.title = positionName;
 
     const position = document.createElement("span");
     position.className = "position-label";
@@ -147,7 +165,12 @@
     const button = document.createElement("button");
     button.className = "card-button";
     button.type = "button";
-    button.setAttribute("aria-label", cardState.open ? `Ukryj kartę ${card.name}` : `Odkryj kartę ${index + 1}`);
+    button.setAttribute(
+      "aria-label",
+      cardState.open
+        ? `Ukryj kartę ${index + 1}: ${positionName}, ${card.name}`
+        : `Odkryj kartę ${index + 1}: ${positionName}`
+    );
 
     const image = document.createElement("img");
     image.className = `card-art${cardState.open && cardState.reversed ? " reversed" : ""}`;
@@ -222,22 +245,32 @@
     if (!currentSpread) return;
 
     // Najpierw ustawiamy tytuł, datę i szerokość kart dla wybranego układu.
-    elements.title.textContent = currentSpread.name || "Rozkład";
+    elements.title.textContent = currentSpread.name || (currentSpread.count === 10 ? "Krzyż celtycki" : "Rozkład");
     elements.meta.textContent =
       `${currentSpread.count} ${currentSpread.count === 1 ? "karta" : currentSpread.count < 5 ? "karty" : "kart"}` +
       ` · ${formatSpreadDate(currentSpread.date)}`;
 
-    const rows = LAYOUTS[currentSpread.count];
-    const columns = Math.max(...rows.map((row) => row.length));
-    const cardWidth = `min(150px, calc((100cqw - ${(columns - 1) * 14}px - 24px) / ${columns}))`;
-    elements.board.style.setProperty("--card-width", cardWidth);
     elements.board.replaceChildren();
 
-    for (const rowIndexes of rows) {
-      const row = document.createElement("div");
-      row.className = "spread-row";
-      for (const index of rowIndexes) row.append(makeCardElement(currentSpread.cards[index], index));
-      elements.board.append(row);
+    if (currentSpread.count === 10) {
+      // Krzyż celtycki układa karty w krzyż i w osobny, pionowy rząd.
+      elements.board.classList.add("celtic-board");
+      for (let index = 0; index < currentSpread.cards.length; index += 1) {
+        elements.board.append(makeCardElement(currentSpread.cards[index], index));
+      }
+    } else {
+      elements.board.classList.remove("celtic-board");
+      const rows = LAYOUTS[currentSpread.count];
+      const columns = Math.max(...rows.map((row) => row.length));
+      const cardWidth = `min(150px, calc((100cqw - ${(columns - 1) * 14}px - 24px) / ${columns}))`;
+      elements.board.style.setProperty("--card-width", cardWidth);
+
+      for (const rowIndexes of rows) {
+        const row = document.createElement("div");
+        row.className = "spread-row";
+        for (const index of rowIndexes) row.append(makeCardElement(currentSpread.cards[index], index));
+        elements.board.append(row);
+      }
     }
 
     // Pod planszą pokazujemy opisy w tej samej kolejności co wylosowane karty.
@@ -330,7 +363,7 @@
     if (!currentSpread) return;
     // Jeśli nie wpisano nazwy, tworzymy ją na podstawie daty losowania.
     currentSpread.name = elements.name.value.trim() ||
-      `Rozkład ${formatSpreadDate(currentSpread.date, false)}`;
+      `${currentSpread.count === 10 ? "Krzyż celtycki" : "Rozkład"} ${formatSpreadDate(currentSpread.date, false)}`;
     elements.name.value = currentSpread.name;
     const savedCopy = JSON.parse(JSON.stringify(currentSpread));
     // Każdy zapis dostaje własny identyfikator, nawet gdy ma taką samą nazwę.
@@ -359,6 +392,10 @@
   }
 
   document.getElementById("draw-button").addEventListener("click", drawSpread);
+  elements.celticButton.addEventListener("click", () => {
+    setSelectedCount(10);
+    drawSpread();
+  });
   document.getElementById("save-button").addEventListener("click", saveCurrentSpread);
   document.getElementById("print-button").addEventListener("click", () => window.print());
   document.getElementById("reveal-button").addEventListener("click", () => {
@@ -374,7 +411,7 @@
     if (!currentSpread) return;
     // Tytuł zmienia się od razu, gdy wpisujesz nową nazwę.
     currentSpread.name = elements.name.value.trim();
-    elements.title.textContent = currentSpread.name || "Rozkład";
+    elements.title.textContent = currentSpread.name || (currentSpread.count === 10 ? "Krzyż celtycki" : "Rozkład");
     persistCurrentSpread();
   });
   elements.allowReversed.addEventListener("change", () => {
